@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>NalaNeo Script Hub Pro | Advanced Studio Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HAMBURGER MENU (GARIS TIGA) -->
+<div class="menu-btn" id="menuBtn">
+    <div></div>
+    <div></div>
+    <div></div>
+</div>
+
+<div class="side-menu" id="sideMenu">
+    <div class="profile-img">
+        <img src="https://ui-avatars.com/api/?background=FF6B6B&color=fff&rounded=true&size=100&bold=true&name=NalaNeo" alt="NalaNeo">
+        <h3>NalaNeo</h3>
+        <p style="color:#aaa; font-size:12px;">Developer & Founder</p>
+    </div>
+    <a href="#" class="menu-item" id="waLink"><i class="fab fa-whatsapp"></i> WhatsApp : 08123456789</a>
+    <a href="#" class="menu-item" id="dcLink"><i class="fab fa-discord"></i> Discord Community</a>
+    <a href="https://sociabuzz.com/nalaneo_official/tribe" target="_blank" class="menu-item donate-btn"><i class="fas fa-donate"></i> Donasi Sociabuzz</a>
+    <a href="#" id="ttLink" class="menu-item"><i class="fab fa-tiktok"></i> TikTok : @nalaneo_official</a>
+    <div class="menu-item" style="background: none;"><i class="fas fa-code"></i> NalaNeo Script Hub v2.0</div>
+    <div class="menu-item theme-toggle" id="themeToggle"><i class="fas fa-moon"></i> Mode Gelap/Terang</div>
+</div>
+<div class="close-overlay" id="overlay"></div>
+
+<!-- MAIN CONTAINER -->
+<div class="main-container">
+    <!-- LOGIN AREA -->
+    <div id="loginArea" class="login-wrapper">
+        <div class="login-card">
+            <div class="panda-icon">🐼✨</div>
+            <h2>NalaNeo Studio</h2>
+            <p class="subtitle">Login untuk akses dashboard tools</p>
+            
+            <div class="social-login">
+                <button class="social-btn google" id="googleLogin"><i class="fab fa-google"></i> Google</button>
+                <button class="social-btn github" id="githubLogin"><i class="fab fa-github"></i> GitHub</button>
+            </div>
+            
+            <div class="divider">atau</div>
+            
+            <div class="email-login">
+                <input type="email" id="emailInput" placeholder="Email kamu" autocomplete="off">
+                <button id="sendOtpBtn">📧 Kirim Kode ke Email</button>
+                <div id="otpSection" style="display:none; margin-top:15px;">
+                    <input type="text" id="otpCode" placeholder="Masukkan kode verifikasi">
+                    <button id="verifyOtpBtn">Verifikasi & Masuk</button>
+                </div>
+                <div id="demoTokenMsg" class="demo-token"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD AREA -->
+    <div id="dashboardArea" class="dashboard">
+        <!-- Header Dashboard -->
+        <div class="dashboard-header">
+            <div class="logo-area">
+                <span>🐼💻</span>
+                <h1>NalaNeo Script Hub <span class="badge-pro">PRO</span></h1>
+            </div>
+            <div class="user-info">
+                <span><i class="fas fa-user"></i> <span id="userEmailDisplay">NalaNeo</span></span>
+                <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Keluar</button>
+            </div>
+        </div>
+
+        <!-- Stat Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-code"></i>
+                <div class="stat-info">
+                    <h3 id="scriptCount">0</h3>
+                    <p>Total Script</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-clock"></i>
+                <div class="stat-info">
+                    <h3 id="lastActive">-</h3>
+                    <p>Terakhir aktif</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-fire"></i>
+                <div class="stat-info">
+                    <h3>🔥</h3>
+                    <p>Streak</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Build Loadstring Section -->
+        <div class="build-card">
+            <div class="card-header">
+                <h3><i class="fas fa-cogs"></i> Build Loadstring Script</h3>
+                <button class="clear-btn" id="clearScriptBtn"><i class="fas fa-trash"></i> Bersihkan</button>
+            </div>
+            
+            <textarea id="scriptInput" rows="8" placeholder="Masukkan script Lua / UI Script disini...&#10;&#10;Contoh:&#10;print('Hello NalaNeo')&#10;wait(1)&#10;game:GetService('StarterGui'):SetCore('SendNotification', {Title='Test', Text='Sukses!'})"></textarea>
+            
+            <div class="radio-group">
+                <label><input type="radio" name="mode" value="raw" checked> <i class="fas fa-link"></i> Biasa (Raw URL)</label>
+                <label><input type="radio" name="mode" value="observasi"> <i class="fas fa-eye"></i> Observasi (Encoded/Base64)</label>
+                <label><input type="radio" name="mode" value="minify"> <i class="fas fa-compress"></i> Minify + Observasi</label>
+            </div>
+            
+            <div class="button-group">
+                <button class="process-btn" id="generateBtn"><i class="fas fa-magic"></i> Generate Loadstring</button>
+                <button class="save-btn" id="saveScriptBtn"><i class="fas fa-save"></i> Simpan Script</button>
+            </div>
+            
+            <div class="result-area" id="resultLoadstring">
+                <div class="result-header"><i class="fas fa-terminal"></i> Hasil Loadstring:</div>
+                <div class="result-content" id="resultContent">Belum ada hasil. Masukkan script dan klik Generate.</div>
+                <button class="copy-btn" id="copyResultBtn" style="display:none;"><i class="fas fa-copy"></i> Salin</button>
+            </div>
+        </div>
+
+        <!-- Riwayat Script -->
+        <div class="history-card">
+            <div class="card-header">
+                <h3><i class="fas fa-history"></i> Riwayat Script</h3>
+                <button class="clear-history" id="clearHistoryBtn"><i class="fas fa-eraser"></i> Hapus Semua</button>
+            </div>
+            <div id="historyList" class="history-list">
+                <div class="empty-history">Belum ada riwayat. Generate script untuk menyimpan.</div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="spinner"></div>
+            <p>Memproses...</p>
+        </div>
+    </div>
+</div>
+
+<div id="toastMsg" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
